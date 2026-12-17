@@ -2,9 +2,9 @@ services:
   db:
     image: postgres:17
     environment:
-      POSTGRES_DB: tickets
-      POSTGRES_USER: tickets
-      POSTGRES_PASSWORD: tickets
+      POSTGRES_DB: ticketdb
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password
     ports: 
       - "5432:5432"
     volumes:
