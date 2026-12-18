@@ -1,5 +1,8 @@
 package com.seanandreini.ticket_api.service;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 import org.springframework.stereotype.Service;
 
 import com.seanandreini.ticket_api.dto.CreateTicketRequest;
@@ -13,6 +16,13 @@ public class TicketService {
 
   public TicketService(TicketRepository ticketRepository) {
     this.ticketRepository = ticketRepository;
+  }
+
+  public List<TicketResponse> getAllTickets() {
+    return ticketRepository.findAll()
+      .stream()
+      .map(ticket -> toTicketResponse(ticket))
+      .collect(Collectors.toList());
   }
 
   public TicketResponse createTicket(CreateTicketRequest ticketRequest) {
