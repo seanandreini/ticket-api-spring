@@ -3,6 +3,7 @@ package com.seanandreini.ticket_api.service;
 import org.springframework.stereotype.Service;
 
 import com.seanandreini.ticket_api.dto.CreateTicketRequest;
+import com.seanandreini.ticket_api.dto.TicketResponse;
 import com.seanandreini.ticket_api.model.Ticket;
 import com.seanandreini.ticket_api.repository.TicketRepository;
 
@@ -14,8 +15,12 @@ public class TicketService {
     this.ticketRepository = ticketRepository;
   }
 
-  public void createTicket(CreateTicketRequest ticketRequest) {
+  public TicketResponse createTicket(CreateTicketRequest ticketRequest) {
     Ticket ticket = new Ticket(ticketRequest.title(), ticketRequest.description(), ticketRequest.priority());
-    ticketRepository.save(ticket);
+    return toTicketResponse(ticketRepository.save(ticket));
+  }
+
+  private TicketResponse toTicketResponse(Ticket ticket) {
+    return new TicketResponse(ticket.getId(), ticket.getTitle(), ticket.getDescription(), ticket.getPriority());
   }
 }
